@@ -1,0 +1,14 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { loadSections } from '../../lib/loadSections';
+import config from './config';
+
+const sectionModules = import.meta.glob('./sections/*.astro', { eager: true });
+const sections = loadSections(sectionModules);
+---
+
+<PageLayout title={config.title}>
+  {sections.map(({ Component }) => (
+    <Component />
+  ))}
+</PageLayout>

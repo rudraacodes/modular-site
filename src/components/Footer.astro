@@ -1,0 +1,22 @@
+---
+import Container from './ui/Container.astro';
+import { siteConfig } from '../lib/site.config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-200 py-8 mt-16">
+  <Container>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">
+        &copy; {year} {siteConfig.name}. All rights reserved.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-gray-400 hover:text-black text-sm">Privacy Policy</a>
+        <a href={siteConfig.socialLinks.twitter} class="text-gray-400 hover:text-black text-sm">Twitter</a>
+        <a href={siteConfig.socialLinks.github} class="text-gray-400 hover:text-black text-sm">GitHub</a>
+        <a href={siteConfig.socialLinks.linkedin} class="text-gray-400 hover:text-black text-sm">LinkedIn</a>
+      </div>
+    </div>
+  </Container>
+</footer>

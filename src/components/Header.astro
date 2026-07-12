@@ -1,0 +1,35 @@
+---
+import Container from './ui/Container.astro';
+import Button from './ui/Button.astro';
+import { siteConfig } from '../lib/site.config';
+
+// Auto-discover page configs
+const pageModules = import.meta.glob('../pages/*/config.ts', { eager: true });
+
+interface NavItem {
+  title: string;
+  slug: string;
+  order: number;
+}
+
+const navItems: NavItem[] = Object.values(pageModules)
+  .map((mod: any) => mod.default || mod.pageConfig)
+  .filter((config: any) => config?.showInNav)
+  .sort((a: any, b: any) => a.order - b.order);
+---
+
+<header class="border-b border-gray-200 py-4">
+  <Container>
+    <nav class="flex items-center justify-between">
+      <a href="/" class="text-xl font-bold">{siteConfig.name}</a>
+      <div class="flex items-center gap-6">
+        {navItems.map((item) => (
+          <a href={item.slug} class="text-gray-600 hover:text-black transition-colors">
+            {item.title}
+          </a>
+        ))}
+        <Button href="/contact_page">Get in Touch</Button>
+      </div>
+    </nav>
+  </Container>
+</header>

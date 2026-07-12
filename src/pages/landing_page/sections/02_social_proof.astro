@@ -1,0 +1,44 @@
+---
+/**
+ * SECTION: Social Proof
+ * PURPOSE: Displays testimonials to build trust
+ * TO REMOVE: Delete this file
+ * TO DUPLICATE: Copy this file and rename with a new numeric prefix
+ */
+
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Heading from '../../../components/ui/Heading.astro';
+
+const testimonials = [
+  {
+    name: 'Alex Johnson',
+    quote: 'This product completely changed how we work. Simple and effective.',
+  },
+  {
+    name: 'Sarah Chen',
+    quote: 'Finally, a tool that does exactly what it promises. Nothing more, nothing less.',
+  },
+  {
+    name: 'Marcus Williams',
+    quote: 'The best decision we made this year. Our team loves it.',
+  },
+];
+---
+
+<Section class="bg-gray-50">
+  <Container>
+    <Heading level={2} class="text-center">What People Are Saying</Heading>
+    <div class="mt-12 grid md:grid-cols-3 gap-8">
+      {testimonials.map((t) => (
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <p class="text-gray-600 italic">"{t.quote}"</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-gray-300 rounded-full"></div>
+            <p class="font-medium">{t.name}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Container>
+</Section>
