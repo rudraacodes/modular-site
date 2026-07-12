@@ -1,0 +1,18 @@
+---
+/**
+ * SECTION: Contact Form Section
+ * PURPOSE: Wraps the ContactForm React feature component
+ * TO REMOVE: Delete this file
+ * TO DUPLICATE: Copy this file and rename with a new numeric prefix
+ */
+
+import ContactForm from '../../../features/contact_form/ContactForm';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+---
+
+<Section>
+  <Container>
+    <ContactForm client:load />
+  </Container>
+</Section>
